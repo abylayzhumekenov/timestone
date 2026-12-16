@@ -1,0 +1,24 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.build/
+dist/
+
+# Generated simulation outputs and caches
+store/
+out/
+lab/
+
+# Generated per-world ledgers/runs and candidate/variant namespaces
+worlds/*/runs.jsonl
+worlds/*/ledger.jsonl
+worlds/*/regions.jsonl
+worlds/*~*/
+
+# OS / editors
+.DS_Store
+*.swp
+*.tmp

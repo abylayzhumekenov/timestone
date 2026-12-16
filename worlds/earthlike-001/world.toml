@@ -1,0 +1,36 @@
+# Timestone world spec. Everything here is an input; outputs are content-addressed artifacts.
+name = "earthlike-001"
+seed = 20261215
+resolution = "384x192"     # base simulation grid LONxLAT (presets: 192x96, 384x192, 768x384, or custom even LONxLAT)
+
+# Per-stage grid overrides: a stage runs on its own grid (inputs resampled before it); later stages
+# inherit that grid until another override. This project keeps tectonics coarse and surfaces finer.
+[stage_grids]
+climate_pre = "768x384"
+
+[nodes.system]
+obliquity_deg = 23.44
+
+[nodes.plates]
+n_plates = 14
+continental_fraction = 0.37
+continent_scale_deg = 24.0
+mean_rotation_deg_per_myr = 0.42
+continent_seed = 0
+
+[nodes.lithosphere]
+history_myr = 420.0
+step_myr = 6.0
+# sea_level_km = 0.0      # raise to flood more land, lower to expose shelves
+# rift_stretch_factor = 0.58
+# orogeny_km_per_myr = 0.26
+
+[nodes.terrain]
+# erosion_myr = 25.0
+# erodibility = 0.018
+
+[nodes.climate]
+# humidity_evap = 0.16
+
+[nodes.minerals]
+# timestone_background = 1.0

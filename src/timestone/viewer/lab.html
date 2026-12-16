@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Timestone — Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' rx='2' transform='rotate(45 8 8)' fill='%23e9b95c'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="lab.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js"
+      }
+    }
+  </script>
+</head>
+<body class="lab-page">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand"><span class="brand-mark"></span><span>timestone</span></span>
+      <label class="project-pick" title="Project / world">
+        <span class="toplabel">project</span>
+        <select id="project-select"></select>
+      </label>
+      <nav id="breadcrumb" class="breadcrumb" aria-label="Breadcrumb"></nav>
+    </div>
+    <div class="topbar-right">
+      <div class="menu-wrap">
+        <button id="tools-btn" class="icon-btn" title="Tools and global actions" aria-haspopup="true">⋯ Tools</button>
+        <div id="tools-menu" class="dropdown hidden">
+          <div class="menu-section">
+            <button id="verify-btn" class="menu-item">Verify generator…</button>
+            <button id="feedback-btn" class="menu-item">Feedback digest</button>
+            <button id="gc-btn" class="menu-item">Clean cache…</button>
+
+          </div>
+          <div class="menu-section">
+            <div class="menu-title">New project</div>
+            <div class="menu-form">
+              <input id="np-name" placeholder="name" title="project name" />
+              <input id="np-seed" placeholder="seed (random)" title="root seed" />
+              <select id="np-grid" title="base simulation grid">
+                <option value="192x96">192×96</option>
+                <option value="384x192" selected>384×192</option>
+                <option value="768x384">768×384</option>
+                <option value="1536x768">1536×768 · heavy</option>
+                <option value="3072x1536">3072×1536 · very heavy</option>
+              </select>
+              <button id="np-create">Create</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside id="seed-sidebar">
+      <div class="side-head">
+        <div>
+          <h2>Seeds &amp; branches</h2>
+          <div id="project-meta" class="side-sub"></div>
+        </div>
+        <button id="new-seed-btn" class="primary small">＋ New seed</button>
+      </div>
+      <div id="new-seed-panel" class="new-seed-panel hidden">
+        <label class="field">base sim grid
+          <select id="new-seed-grid"></select>
+        </label>
+        <button id="roll-btn" class="primary">Create new seed</button>
+        <div class="hint">New root seed in this project; uses the project base grid schedule. Change any stage grid in its own stage view before running.</div>
+      </div>
+      <div class="side-filters">
+        <input id="seed-filter" placeholder="filter seeds / labels…" />
+        <label class="check"><input type="checkbox" id="show-retired" /> retired</label>
+      </div>
+      <div id="cand-list" class="tree-list"></div>
+      <div class="side-foot">
+        <div id="verify-box"></div>
+        <details id="verify-details">
+          <summary>Generator checks <span id="verify-count" class="muted"></span></summary>
+          <div id="verify-list" class="verify-list"></div>
+        </details>
+      </div>
+    </aside>
+
+    <section id="detail"><div class="empty pad">Select a project and seed to begin.</div></section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head"><span id="modal-title"></span><span><button id="modal-copy">copy</button> <button id="modal-close">close</button></span></div>
+      <pre id="modal-body"></pre>
+    </div>
+  </div>
+  <div id="stage-view" class="stage-view hidden">
+    <div class="sv-bar">
+      <span id="sv-title" class="sv-title"></span>
+      <div class="canvas-tabs" id="sv-tabs" role="group" aria-label="View mode">
+        <button type="button" data-view="map">Map</button>
+        <button type="button" data-view="globe">Globe</button>
+        <button type="button" data-view="split">Split</button>
+      </div>
+      <label class="sv-field">source <select id="sv-source"></select></label>
+      <label class="sv-field">field <select id="sv-base"></select></label>
+      <span id="sv-overlays" class="sv-overlays"></span>
+      <span id="sv-cursor" class="sv-cursor">lat — · lon —</span>
+      <button id="sv-reset" class="sv-btn" title="Reset map/globe view">Reset view</button>
+      <button id="sv-fullscreen" class="sv-btn" title="Toggle fullscreen map">Fullscreen</button>
+    </div>
+    <div class="sv-body mode-split" id="sv-body">
+      <div class="sv-pane" id="sv-pane-2d"><div id="sv-map"></div><div id="sv-map-msg" class="sv-msg"></div></div>
+      <div class="sv-pane" id="sv-pane-3d"><canvas id="sv-globe"></canvas><div id="sv-globe-msg" class="sv-msg"></div></div>
+    </div>
+    <div class="sv-foot"><div id="sv-legend" class="sv-legend"></div><span id="sv-prov" class="sv-prov"></span></div>
+  </div>
+  <script src="vendor/leaflet.js"></script>
+  <script type="module" src="lab.js"></script>
+</body>
+</html>
