@@ -1268,7 +1268,7 @@ async function runTo(to) {
   } catch (err) { toast(err.message); }
 }
 
-async async function toggleFlag(kind, value) {
+async function toggleFlag(kind, value) {
   if (!state.selected) return;
   try {
     if (kind === "star") await api(`/api/lab/${encodeURIComponent(state.project)}/candidates/${state.selected}/star`, { method: "POST", body: JSON.stringify({ star: value }) });
@@ -1277,7 +1277,7 @@ async async function toggleFlag(kind, value) {
   } catch (err) { toast(err.message); }
 }
 
-async async function rollNew() {
+async function rollNew() {
   const tier = $("new-seed-grid").value;
   if (gridIsHeavy(tier) && !window.confirm(`Base grid ${tier} is very large; every stage will default to this heavy grid. Continue?`)) return;
   state.newSeedGrid = tier;
